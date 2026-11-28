@@ -3,7 +3,7 @@
 把各类来源的电子书章节 XHTML 清洗为统一的语义化格式（`bodytext` / `fnote` / `chatu` / `blockquote` + `styles.css`）。
 An opencode skill / CLI for cleaning EPUB xhtml from twenty-two common Chinese e-book sources.
 
-## 支持的源格式（二十七套 profile）
+## 支持的源格式（二十八套 profile）
 
 | # | profile | 脚本 | 典型特征 |
 |---|---|---|---|
@@ -34,6 +34,7 @@ An opencode skill / CLI for cleaning EPUB xhtml from twenty-two common Chinese e
 | Y | calibre 繁体 + 书末跨文件注（`p.footnote` + `a.ref`） | `scripts/epub_clean_calibre_endnotes.py` | `body.calibre3`、书根 `stylesheet.css`、`p.calibre5` 正文、`p.t > span.kfont` 诗行、注释集中在书末「注释」章（`h6.calibre6` 按章分组）、跨文件 `a.ref`/`p#foot-*` |
 | Z | InDesign 竖排（`vrtl` + 版式类 + `aside` 章末注） | `scripts/epub_clean_indesign_vrtl.py` | `html.vrtl`、`body.p-text|p-image|p-colophon|p-reference`、`start-4em/indent--2em/align-center`、`span.big-h1/small-h3`、`aside epub:type="footnote"` + `span.ref`、`svg.fit` 图版 |
 | AA | 掌阅·行内图片注（`img.zhangyue-footnote` + `zy-footnote`） | `scripts/epub_clean_zhangyue_note.py` | `text-title-1-c/2-c/3` 标题、`span.content-word-small` 篇/章号、`p.bodytext-kt-*` 楷体引文组、`p.preface-text`、`p.inscribed-right`、注文写在 `img[zy-footnote]` 属性里（无锚点） |
+| AB | 得到（中华书局）早期导出（`normaltext`/`yinwen` + popup 注 + 行内字图） | `scripts/epub_clean_dedao_html.py` | `p.normaltext/1/2`、`p.yinwen/yinwen1`、`h1.calibre5/calibre4/bqbt/only`、`h2.calibre7|9|10|11|13#bNNN`、`p.right/right1`、`p.information`、`img.inline|hnt`、`a[epub:type=noteref] > img.epub-footnote` + 独立 `dedao-popup-notes.xhtml` |
 
 先跑 `analyze` 判断属于哪一套，再选脚本。类名对不上时：改该脚本顶部的 `CONFIG`（若能覆盖）或另立一套。
 
@@ -139,6 +140,7 @@ python scripts/epub_clean_fix.py verify  <dir>
 
 ## 变更记录（本轮）
 
+- **新增 profile AB**（得到早期导出，`epub_clean_dedao_html.py`）：《樹新義室筆談》。`normaltext*`/`yinwen*` 正文与引文、`h1.only` 卷扉 `span.xiao` → `span.subtitle`、`p.right` 写作年份、版权页 `information`/`yingwen`；10 条 popup 注从 `dedao-popup-notes.xhtml` 抽到各章末（双向回链）；8 个卷扉页按用户口径并入下一章（ncx/opf 同步）；73 张行内字图先转 `image-inline`，其中 19 张可确认的（彠/暐/㚟/麪/䞓）用 `glyph_map.json` 换成实际字符
 - **尾注序号后补空格（2026-11-17）**：`<p class="fnote"><a …>[N]</a> 注文`，`</a>` 与注文之间留一个空格。`epub_clean_common.ensure_fnote_space()` 并入 `postprocess()`（也兼容 `</a><a id="x"></a>注文`、`</a><span class="italic">…` 两种变体）；全库 5 本、21 个文件共补 186 处
 - **新增 profile AA**（掌阅·行内图片注，`epub_clean_zhangyue_note.py`）：《意识形态与美国外交政策》。标题同 profile K，但脚注是行内符号图、注文写在 `zy-footnote` 属性里（904 条）；脚本抽注文 → `[N]` 双向回链 + 章末 `p.fnote`，`bodytext-kt-*` 楷体引文组转 `blockquote`，篇/章号 `span.content-word-small` → `span.subtitle`，版权页按 bodytext-noindent。README 表同时补齐遗漏的 X/Y/Z 行
 - **多则题词合并**（2026-10-31 用户手改《发现丝绸》`bodymatter_0_17.xhtml` 确认）：同一页多条题词放进**一个** `blockquote.intro`，条间插 `<p class="bodytext"><br/></p>`，每条 `p.bodytext` + `p.right` 落款。写入 SKILL.md「人工精修清单」
@@ -162,9 +164,9 @@ python scripts/epub_clean_fix.py verify  <dir>
 - `assets/styles.css` 增补 `body.cover`（封面页整页居中、零页边距）
 
 - **`styles.css` 收进 skill**：新增 `assets/styles.css`（规范版，以此为准）+ `epub_clean_common.ensure_styles(dirpath)`；
-  27 个 profile 的 `process()` 都会在处理前自动复制/覆盖到目标目录（缺则复制、不同则覆盖、相同不动），**书里不再另维护 css**
+  28 个 profile 的 `process()` 都会在处理前自动复制/覆盖到目标目录（缺则复制、不同则覆盖、相同不动），**书里不再另维护 css**
 - **排版规范化**（`normalize_typography`）：NBSP→空格、中英文之间不留空格、缩写点前空格去掉、逐字 `<i>` 合并、两段不挤一行；新增「人工精修清单」（center / left / 作者名 h3+subtitle / 引文包 blockquote）
-- **通用规则：`chatu` 处理** —— ① 两个 `chatu` 之间不放 `p.sprt`（有则删）；② 正文中同一 (img src + 图注) 的 `chatu` 只保留首次出现（跨文件），**彩图页（整页插图墙）整体跳过不计**。实现于 `scripts/epub_clean_common.py`，27 个 profile 写出前自动调用；旧成果可用 `scripts/epub_clean_fix.py process <dir>` 补跑
+- **通用规则：`chatu` 处理** —— ① 两个 `chatu` 之间不放 `p.sprt`（有则删）；② 正文中同一 (img src + 图注) 的 `chatu` 只保留首次出现（跨文件），**彩图页（整页插图墙）整体跳过不计**。实现于 `scripts/epub_clean_common.py`，28 个 profile 写出前自动调用；旧成果可用 `scripts/epub_clean_fix.py process <dir>` 补跑
 - **新增 profile P**（八旗文化 繁中 InDesign）：无 class 的 `<p>` 正文、`span.num/num2`→subtitle 分行、`p.kai`/`div.kai`→blockquote、`ol.footnote`+`img.pw` 回链箭头→`hr`+fnote、`p.sec`→sprt、`p.ref/item/title`→bodytext-noindent
 - **新增 profile O**（文景/上海人民 `bodyContent-1`）：跨文件 `jz_X`/`jzyy_X` 脚注原样保留并双向化、楷体引文→blockquote、`contents-1/2`→toc1/toc2（三级只留前两级）、标题保持 h1/h3/h4 原层级；新增**目录级跨文件锚点校验**
 - **新增 profile N**（bookcrafter 生成版 / 磨铁·Z-Library）：`p.bookcrafter-body-paragraph`、纯文本 `(N)` 脚注（含孤儿注保留不回链）、占位标题 `正文 28`→`28`、`div.toc-list` → `p.toc1`
