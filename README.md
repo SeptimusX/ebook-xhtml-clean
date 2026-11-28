@@ -140,6 +140,7 @@ python scripts/epub_clean_fix.py verify  <dir>
 
 ## 变更记录（本轮）
 
+- **语义化重命名（2026-11-28）**：《樹新義室筆談》83 个文件按 spine 顺序改成 `NN_语义名.html`（`01_cover`、`02_copyright`、`03_preface`、`04_author_preface`、`05_vol01_qi_zhou_jiu_shi`、`06_v01_01_gao_huan_fu_zi_yong_wen_shi_yi`…）；篇名用 `pypinyin` 由 h2 标题生成，卷名去「卷N」、保留「上/中/下」；opf 的 item id/href 与 ncx src 同步
 - **按 h2 拆篇（2026-11-28）**：《樹新義室筆談》改为一篇一文件 —— 71 个 `h2` 各成 `chapterNNN-NN.html`，8 个卷 `h1` 单独成页（不含 h2）；尾注随引用迁到对应篇末并重编号；opf 新增 71 项、spine 83 项，ncx 篇目改指新文件。拆分前后正文逐字一致、注文一致
 - **新增 profile AB**（得到早期导出，`epub_clean_dedao_html.py`）：《樹新義室筆談》。`normaltext*`/`yinwen*` 正文与引文、`h1.only` 卷扉 `span.xiao` → `span.subtitle`、`p.right` 写作年份、版权页 `information`/`yingwen`；10 条 popup 注从 `dedao-popup-notes.xhtml` 抽到各章末（双向回链）；8 个卷扉页按用户口径并入下一章（ncx/opf 同步）；73 张行内字图先转 `image-inline`，其中 29 张经原文核对（彠/暐/㚟/麪/䞓/𦒡/廛/䵑/𧣚/䚥/凼）用 `glyph_map.json` 换成实际字符，其余 44 张多为残片暂留图
 - **尾注序号后补空格（2026-11-17）**：`<p class="fnote"><a …>[N]</a> 注文`，`</a>` 与注文之间留一个空格。`epub_clean_common.ensure_fnote_space()` 并入 `postprocess()`（也兼容 `</a><a id="x"></a>注文`、`</a><span class="italic">…` 两种变体）；全库 5 本、21 个文件共补 186 处

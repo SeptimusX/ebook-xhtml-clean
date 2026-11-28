@@ -1189,6 +1189,12 @@ chatu 必有图、class 白名单、逐文件文本与源一致（`sup` 与 `[N]
 同步（卷 navPoint → h1 页，篇 navPoint → `chapterNNN-NN.html#bNNN`）。拆分后用「卷 h1 + 各篇正文」拼接文本
 与拆分前逐字比对，注文按多重集比对。
 
+**重命名（语义 + 原顺序）**：按 `spine` 顺序给每个文件加两位序号前缀，并换成语义名 ——
+`01_cover.html`、`02_copyright.html`、`03_preface.html`、`04_author_preface.html`、
+卷扉 `05_vol01_qi_zhou_jiu_shi.html`、篇 `06_v01_01_gao_huan_fu_zi_yong_wen_shi_yi.html`；
+篇名为 `h2` 标题的拼音（`pypinyin` 逐字转，括号里的「上/中/下」保留为 shang/zhong/xia，其余括注丢弃，
+按音节截断到 ≤32 字符）；卷名去掉「卷N」。同步 `content.opf` 的 `item id`/`href` 与 `toc.ncx` 的 `src`。
+
 **书级收尾**：opf 的 4 个 css 项（`page_styles*.css` + `stylesheet.css`）换成
 `<item id="styles.css" href="OEBPS/Text/styles.css" media-type="text/css"/>`，删书根旧 css。
 
