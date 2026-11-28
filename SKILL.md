@@ -1183,6 +1183,12 @@ chatu 必有图、class 白名单、逐文件文本与源一致（`sup` 与 `[N]
 - **卷扉并入下一章**（用户口径 2026-11-28）：卷扉页只有一个 `h1`，把它放进下一章文件开头，删掉卷扉文件，
   `toc.ncx` 对应 navPoint 改指 `chapterNNN.html#<h1 id>`，opf 删 item/itemref
 
+**按 h2 拆分（用户口径 2026-11-28）**：一篇一文件 —— 每个 `h2`（篇目）单独成 xhtml（文件名 `chapterNNN-NN.html`，
+`<title>` 改成本篇标题），卷的 `h1` 单独留一个只有标题的页面（`chapterNNN.html`，不含任何 `h2`）；
+章末尾注**随引用迁移**到对应篇的文件末尾并重新从 `[1]` 编号；`content.opf` 的 manifest/spine 与 `toc.ncx`
+同步（卷 navPoint → h1 页，篇 navPoint → `chapterNNN-NN.html#bNNN`）。拆分后用「卷 h1 + 各篇正文」拼接文本
+与拆分前逐字比对，注文按多重集比对。
+
 **书级收尾**：opf 的 4 个 css 项（`page_styles*.css` + `stylesheet.css`）换成
 `<item id="styles.css" href="OEBPS/Text/styles.css" media-type="text/css"/>`，删书根旧 css。
 
