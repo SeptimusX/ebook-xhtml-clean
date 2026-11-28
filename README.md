@@ -140,7 +140,7 @@ python scripts/epub_clean_fix.py verify  <dir>
 
 ## 变更记录（本轮）
 
-- **新增 profile AB**（得到早期导出，`epub_clean_dedao_html.py`）：《樹新義室筆談》。`normaltext*`/`yinwen*` 正文与引文、`h1.only` 卷扉 `span.xiao` → `span.subtitle`、`p.right` 写作年份、版权页 `information`/`yingwen`；10 条 popup 注从 `dedao-popup-notes.xhtml` 抽到各章末（双向回链）；8 个卷扉页按用户口径并入下一章（ncx/opf 同步）；73 张行内字图先转 `image-inline`，其中 19 张可确认的（彠/暐/㚟/麪/䞓）用 `glyph_map.json` 换成实际字符
+- **新增 profile AB**（得到早期导出，`epub_clean_dedao_html.py`）：《樹新義室筆談》。`normaltext*`/`yinwen*` 正文与引文、`h1.only` 卷扉 `span.xiao` → `span.subtitle`、`p.right` 写作年份、版权页 `information`/`yingwen`；10 条 popup 注从 `dedao-popup-notes.xhtml` 抽到各章末（双向回链）；8 个卷扉页按用户口径并入下一章（ncx/opf 同步）；73 张行内字图先转 `image-inline`，其中 29 张经原文核对（彠/暐/㚟/麪/䞓/𦒡/廛/䵑/𧣚/䚥/凼）用 `glyph_map.json` 换成实际字符，其余 44 张多为残片暂留图
 - **尾注序号后补空格（2026-11-17）**：`<p class="fnote"><a …>[N]</a> 注文`，`</a>` 与注文之间留一个空格。`epub_clean_common.ensure_fnote_space()` 并入 `postprocess()`（也兼容 `</a><a id="x"></a>注文`、`</a><span class="italic">…` 两种变体）；全库 5 本、21 个文件共补 186 处
 - **新增 profile AA**（掌阅·行内图片注，`epub_clean_zhangyue_note.py`）：《意识形态与美国外交政策》。标题同 profile K，但脚注是行内符号图、注文写在 `zy-footnote` 属性里（904 条）；脚本抽注文 → `[N]` 双向回链 + 章末 `p.fnote`，`bodytext-kt-*` 楷体引文组转 `blockquote`，篇/章号 `span.content-word-small` → `span.subtitle`，版权页按 bodytext-noindent。README 表同时补齐遗漏的 X/Y/Z 行
 - **多则题词合并**（2026-10-31 用户手改《发现丝绸》`bodymatter_0_17.xhtml` 确认）：同一页多条题词放进**一个** `blockquote.intro`，条间插 `<p class="bodytext"><br/></p>`，每条 `p.bodytext` + `p.right` 落款。写入 SKILL.md「人工精修清单」
