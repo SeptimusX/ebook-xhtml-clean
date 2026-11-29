@@ -1,6 +1,6 @@
 ---
 name: ebook-xhtml-clean
-description: 电子书 EPUB xhtml 清洗流水线（二十八套 profile：得到/中华书局、calibre+多看、微信读书/QQ阅读、KADOKAWA 竖排、多看原生图片式注释、InDesign/Adept、人民邮电/得到 p.content 系、多看原生内文/标题 neiwen/biaoti、Kobo 导出·多看式排版 koboSpan/book-columns、InDesign→calibre 繁中重注本 _idParaDest/div.foot、掌阅 ZHANGYUE 已语义化稿 text-title-*/noteref_N、Kindle-cn 亚马逊中国 calibre 混合 kindle-cn-*/chatu_img、InDesign EPUB3 新版导出 ff_serif/fz_*/ti_*、bookcrafter 生成版 bookcrafter-body-paragraph/(N) 纯文本尾注、文景/上海人民 bodyContent-1/fnContent-1 跨文件注、八旗文化繁中 p.kai/ol.footnote、Kindle→calibre 转码版 calibre_4/calibre_7/calibre_18/mbp_pagebreak、旧成果收尾 legacy content/picture/fnotecontent、Google Books 增强版 GBS 扫描页码锚点/ops:switch 固定版式页、Kindle→calibre 第二套类号 blockquote.calibre_13/15 标题、calibre 简类号社科书 p.note/p.block/center1、竖排 EPUB3 vrtl/hltr+tcy+noteref/footnote、calibre 拆篇日记体 index-1_split、calibre 繁体书末跨文件注 p.footnote/a.ref、InDesign 竖排 vrtl+indent-*+aside 章末注、掌阅行内图片注 zhangyue-footnote/zy-footnote、得到早期导出 normaltext/yinwen+popup 注+行内字图）——脚注提取为 fnote 尾注列表（[N] 编号、双向回链、符号注分组）、按 h1 合并章节、插图 div 转 chatu（装饰图删除/降级）、引文段合并转 blockquote、内嵌 SVG/图片生僻字替换为实际字符、正文加 bodytext、章副标题并入 h1、解包 header/part div、h 标签去 b、链接 styles.css、全角转半角与注释编号方括号化，并自动校验 XML/链接/编号/正文完整性。当用户说『按照 2do.md 处理 xhtml』、『处理/提取脚注（尾注、注释）』、『清洗/规范化 EPUB xhtml』、『微信读书导出清理』、『KADOKAWA 竖排书处理』、『InDesign/Adept 导出清理』、『得到/人邮导出清理』、『Kobo 导出清理』、『掌阅导出清理』、『Kindle 导出清理』、『bookcrafter 导出清理』、『文景导出清理』，或提到 fnote、bodytext、chatu、noteref、data-wr-footernote、duokan-footnote、note.png、kfont、key1/key2、_idfootnotelink、f_1、firstTitle、kt_104、annot、neiwen、biaoti、duokan-image-single、xian、koboSpan、book-columns、kobostylehacks、_idParaDest、div.foot、ref1、text-title-1-c、zhangyue-c80、sigil_toc_id、noteref_N、kindle-cn-heading、kindle-cn-inline-character、chatu_img、gaiword、ff_serif、fz_1-0em、ti_2em、doc-noteref、_idFootnotes、bookcrafter-body-paragraph、toc-list、bodyContent-1、fnContent-1、chaptertitle-c、txtheading-1-c、contents-1、jzyy_、noindent-copyContent、ol.footnote、fnX-、img.pw、pic-c、span.num2、sigil_not_in_toc、book-title-main、calibre_4、calibre_7、calibre_18、mbp_pagebreak、filepos、calibre:cover 时使用。
+description: 电子书 EPUB xhtml 清洗流水线（二十九套 profile：得到/中华书局、calibre+多看、微信读书/QQ阅读、KADOKAWA 竖排、多看原生图片式注释、InDesign/Adept、人民邮电/得到 p.content 系、多看原生内文/标题 neiwen/biaoti、Kobo 导出·多看式排版 koboSpan/book-columns、InDesign→calibre 繁中重注本 _idParaDest/div.foot、掌阅 ZHANGYUE 已语义化稿 text-title-*/noteref_N、Kindle-cn 亚马逊中国 calibre 混合 kindle-cn-*/chatu_img、InDesign EPUB3 新版导出 ff_serif/fz_*/ti_*、bookcrafter 生成版 bookcrafter-body-paragraph/(N) 纯文本尾注、文景/上海人民 bodyContent-1/fnContent-1 跨文件注、八旗文化繁中 p.kai/ol.footnote、Kindle→calibre 转码版 calibre_4/calibre_7/calibre_18/mbp_pagebreak、旧成果收尾 legacy content/picture/fnotecontent、Google Books 增强版 GBS 扫描页码锚点/ops:switch 固定版式页、Kindle→calibre 第二套类号 blockquote.calibre_13/15 标题、calibre 简类号社科书 p.note/p.block/center1、竖排 EPUB3 vrtl/hltr+tcy+noteref/footnote、calibre 拆篇日记体 index-1_split、calibre 繁体书末跨文件注 p.footnote/a.ref、InDesign 竖排 vrtl+indent-*+aside 章末注、掌阅行内图片注 zhangyue-footnote/zy-footnote、得到早期导出 normaltext/yinwen+popup 注+行内字图、微信读书/多看混合 header0/part+内联 PingFang 样式）——脚注提取为 fnote 尾注列表（[N] 编号、双向回链、符号注分组）、按 h1 合并章节、插图 div 转 chatu（装饰图删除/降级）、引文段合并转 blockquote、内嵌 SVG/图片生僻字替换为实际字符、正文加 bodytext、章副标题并入 h1、解包 header/part div、h 标签去 b、链接 styles.css、全角转半角与注释编号方括号化，并自动校验 XML/链接/编号/正文完整性。当用户说『按照 2do.md 处理 xhtml』、『处理/提取脚注（尾注、注释）』、『清洗/规范化 EPUB xhtml』、『微信读书导出清理』、『KADOKAWA 竖排书处理』、『InDesign/Adept 导出清理』、『得到/人邮导出清理』、『Kobo 导出清理』、『掌阅导出清理』、『Kindle 导出清理』、『bookcrafter 导出清理』、『文景导出清理』，或提到 fnote、bodytext、chatu、noteref、data-wr-footernote、duokan-footnote、note.png、kfont、key1/key2、_idfootnotelink、f_1、firstTitle、kt_104、annot、neiwen、biaoti、duokan-image-single、xian、koboSpan、book-columns、kobostylehacks、_idParaDest、div.foot、ref1、text-title-1-c、zhangyue-c80、sigil_toc_id、noteref_N、kindle-cn-heading、kindle-cn-inline-character、chatu_img、gaiword、ff_serif、fz_1-0em、ti_2em、doc-noteref、_idFootnotes、bookcrafter-body-paragraph、toc-list、bodyContent-1、fnContent-1、chaptertitle-c、txtheading-1-c、contents-1、jzyy_、noindent-copyContent、ol.footnote、fnX-、img.pw、pic-c、span.num2、sigil_not_in_toc、book-title-main、calibre_4、calibre_7、calibre_18、mbp_pagebreak、filepos、calibre:cover 时使用。
 ---
 
 # EPUB xhtml 清洗流水线
@@ -38,6 +38,7 @@ description: 电子书 EPUB xhtml 清洗流水线（二十八套 profile：得�
 | 旧成果收尾（legacy `content`/`picture`/`fnotecontent`） | `scripts/epub_clean_legacy.py` | `<p class="content">`、`<div class="picture">`+`p.imgIntro`、`<sup><a id=chN href=file#chN-back>[N]</a></sup>`+章末 `<hr/>`+`p.fnotecontent`、`p.contents1/2`、`p.inscribe`、`div.copyright.margin-left2`、书名页 `bookTitle/booksubname/author/publish`、`style0001.css` |
 | Google Books 增强版（GBS，`ops:switch` 固定版式页） | `scripts/epub_clean_gbs.py` | opf 里 `<meta content="GoogleEbooks" name="GBSEpubSource"/>` + `_page_map_.xml` + spine `page-map`、正文夹 4000+ 个扫描页码锚点 `<a id="GBS.0059.02"/>` 与 `<div style="display:none;">…</div>`、封面/书名页/部扉页是 `<ops:switch><ops:case><svg><image xlink:href="image/part01.jpg"/></svg></ops:case><ops:default><img src="inserted_file_…_svg_raster.jpeg"/></ops:default></ops:switch>`、正文 `<p>` 无 class、引文 `p.sans0/sans/skai`、插图 `div.picbox>p.pic>img.w100`+`p.caption`、尾注 `p.footnote[id=foot-N]`+正文 `a.ref[id=back-N]`、章首 `p.leading`（第一/第二/第三）+`h2`、书内目录 `p.chapter`（篇）/`p.part`（章）/`p`（节）、`h3.p0` 目次 |
 | 竖排 EPUB3（`vrtl/hltr` + `tcy` + `noteref/footnote`） | `scripts/epub_clean_vertical.py` | `<html class="vrtl|hltr" xml:lang="zh-TW">`、`../Styles/style-standard.css`+`style-advance.css`+`book-style.css`、`<body class="bodymatter" epub:type="bodymatter">`、`<p>` 无 class、`<p id="fp">`、`<h1 id="toc_index_N"><span class="tcy">9.</span><br/>标题<br/><small>副题</small></h1>`、`span.tcy`（縦中横）、`p.kfont`+`p.kfont.text-right` 题词、`p.t4 kfont` 年表、`p.sep` 分隔图、`img.full`、`a[id=fnref_N][href=#fn_N][class=noteref]` + `div.footnotes>div.footnote` 尾注、整页图版 `<svg viewBox=0 0 1444 2048><image xlink:href/><title>图注</title></svg>`、`nav.xhtml` |
+| 微信读书/多看混合导出（`header0`/`part` + 内联 PingFang 样式 + `duokan-footnote`） | `scripts/epub_clean_pingfang.py` | `<head>` 无 css 链接、`<div id="SectionNNNN.xhtml"></div>` 空壳、`<div class="header0"><h1><span id="sigil_toc_id_N" style="…PingFang SC…"><b>第</b><b>一</b><b>章</b></span></h1></div>`、`<div class="part">` 包 `<p><span style="font-size:16px;font-family:'PingFang SC';">`、楷体署名 `FZKai-Z03 + text-align:right`、仿宋引文 `FZFangSong-Z02`、`aside > ol.duokan-footnote-content > li.duokan-footnote-item` + 正文 `a.duokan-footnote > img[zy-footnote]` |
 | 得到（中华书局）早期导出（`normaltext`/`yinwen` + `dedao-popup-notes` + 行内字图） | `scripts/epub_clean_dedao_html.py` | `<html xmlns="…">`、`../../stylesheet.css`+`page_styles2.css`、`h1.calibre5/calibre4/bqbt/only`、`h2.calibre7|9|10|11|13#bNNN`、`p.normaltext/1/2`、`p.yinwen/yinwen1`、`p.right/right1`（写作年份）、`p.information`/`p.yingwen`（版权页）、`img.inline|hnt`（行内字图）、`a[epub:type=noteref] > img.epub-footnote` + 独立 `dedao-popup-notes.xhtml`（aside 注文） |
 | InDesign 竖排（`vrtl` + 版式类 + `aside` 章末注） | `scripts/epub_clean_indesign_vrtl.py` | `<html class="vrtl">`、`<body class="p-text|p-image|p-colophon|p-reference">`、`m-before-2em/start-4em/indent--2em/align-center|align-end/font-080per`、`span.big-h1/small-h3/k-double-after`、`aside epub:type="footnote" id="note-001"` + `span.ref`/`a[href=#note-001][id=link-001]`、`<svg class="fit"><image xlink:href>` |
 | 掌阅·行内图片注（`text-title-*` + `img.zhangyue-footnote` + `zy-footnote` 属性） | `scripts/epub_clean_zhangyue_note.py` | `<html …>`（无 lang/`xmlns:epub`）、`../Styles/wKg….css`、`<body class="">`、`div.h5_mainbody`/`h5_mainbody_bg`、`h1.text-title-1-c`、`h2.text-title-2-c|2-c0`、`h3.text-title-3`、`span.content-word-small`（篇/章号）、`p.bodytext`、`p.bodytext-kt-(only|first|np|last)-np`（楷体引文组）、`p.preface-text`（书目/后记）、`p.inscribed-right`、`img.zhangyue-footnote[zy-footnote=注文]`（注文写在属性里） |
@@ -1201,6 +1202,36 @@ chatu 必有图、class 白名单、逐文件文本与源一致（`sup` 与 `[N]
 **校验**：XML 良构、无 `normaltext*`/`yinwen*`/`right1`/`information`/`yingwen`/`border`/`only`/`bqbt`/`xiao`/
 `inline`/`hnt`/`epub-footnote`/`calibre*` 残留、无空锚、id 唯一、`#锚点` 解析、noteref == fnote 且注号后有空格。
 
+## 微信读书/多看混合导出 profile 约定（epub_clean_pingfang.py，profile AC）
+
+源：《黄油》（柚木麻子，译林）一类**微信读书/多看混合**导出：`SectionNNNN.xhtml` + `div.header0/part` 外壳，
+样式全部内联（PingFang SC / FZKai / FZFangSong），脚注是多看式 `aside + ol.duokan-footnote-content`。
+
+- `<head>` 只有 `<title>`，**无 css 链接**；`Styles/` 里只有 `cover.css`
+- 空壳 `<div id="SectionNNNN.xhtml"></div>`
+- 标题：`<div class="header0"><h1><span id="sigil_toc_id_N" style="…"><b>第</b><b>一</b><b>章</b></span></h1></div>`
+- 正文：`<div class="part">` 包 `<p><span style="font-size:16px;font-family:'PingFang SC';">…</span></p>`
+- 楷体署名：`<p><span style="…font-family:'FZKai-Z03';display: block;text-align:right;">伶子</span></p>`
+- 仿宋引文：`font-family:'FZFangSong-Z02'`
+- 篇内日期小标题：`<p><span style="font-size:17px;font-weight: bold;…"><b>2</b><b>月</b><b>2</b><b>2</b><b>日</b></span></p>`
+- 脚注：`<aside epub:type="footnote" id="footnote-2-144"><ol class="duokan-footnote-content"><li class="duokan-footnote-item" id="…">注文</li></ol></aside>`
+  正文 `<sup><a class="duokan-footnote" epub:type="noteref" href="#footnote-2-144"><img … alt="注文" zy-footnote="注文"/></a></sup>`
+
+处理：css → shell（删空壳 div、解包 header0/part）→ headings → cover → notes → copyright → body → tidy → postprocess
+
+- `h1`：span + 逐字 `<b>` → `<h1 id="sigil_toc_id_N">第一章</h1>`
+- `<p><span PingFang>` → `p.bodytext`；`FZKai + text-align:right` → `p.right`；`FZFangSong` → `p.bodytext > span.kai`；
+  粗体小字（日期等）→ `p.center > b`；逐字 `<b>` 先合并
+- 注：ref → `<sup><a epub:type="noteref" href="#foot-N" id="back-N">[N]</a></sup>`，aside 抽到章末 `<hr/>` + `p.fnote`（每文件 1..N）
+- 版权页：逐字 `<b>COPYRIGHT</b>` 合成纯文本，各行 → `p.bodytext-noindent`
+- 封面 → `<body class="cover">` + 单张 `<img>`
+- **必须先把版权页处理移到 body 之前**，否则版权行会被先改成 `bodytext`
+
+**opf**：补 `<item id="styles.css" href="Text/styles.css" media-type="text/css"/>`（`cover.css` 保留）。
+
+**校验**：XML 良构、无 `header0|part|duokan-footnote*` 残留、无内联 `style=`、无 `aside`、id 唯一、`#锚点` 解析、
+noteref == fnote 且注号后有一个空格。
+
 ## 已知陷阱（脚本已处理，分析报告出现异常时按此排查）
 
 - **章号与章名是两个连续 `<h1>`**（各自包在 `div.header0` 里，如《第三帝国的生与死》第一~四章）：`h_fix`/`unwrap`
@@ -1272,6 +1303,7 @@ $sc23= "$sk/epub_clean_calibre_endnotes.py" # profile Y calibre 繁体 + 书末�
 $sc24= "$sk/epub_clean_indesign_vrtl.py" # profile Z InDesign 竖排（vrtl + 版式类 + aside 章末注）
 $sc25= "$sk/epub_clean_zhangyue_note.py" # profile AA 掌阅行内图片注（img.zhangyue-footnote + zy-footnote）
 $sc26= "$sk/epub_clean_dedao_html.py" # profile AB 得到早期导出（normaltext/yinwen + popup 注 + 行内字图）
+$sc27= "$sk/epub_clean_pingfang.py" # profile AC 微信读书/多看混合（header0/part + 内联 PingFang + duokan 注）
 $rn  = "$sk/epub_renumber.py"   # 收尾：按 spine 顺序加序号前缀（01_cover.xhtml …），同步 opf/ncx/内部链接
 & $py -X utf8 $sc  analyze <dir> -o <tmp>/report.txt   # 体检（只读）
 & $py -X utf8 $sc  process <dir> --dry-run             # 试处理→临时目录
