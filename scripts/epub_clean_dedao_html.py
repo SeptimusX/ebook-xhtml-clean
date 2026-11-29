@@ -178,6 +178,9 @@ def step_body(c, name, ctx):
         src = re.search(r'src="([^"]*)"', m.group(1))
         name = os.path.basename(src.group(1)) if src else ""
         if name in gmap:
+            if not gmap[name]:
+                ctx["glyph_del"] = ctx.get("glyph_del", 0) + 1
+                return ""
             ctx["glyph_chars"] = ctx.get("glyph_chars", 0) + 1
             return gmap[name]
         ctx["glyphs"] = ctx.get("glyphs", 0) + 1
