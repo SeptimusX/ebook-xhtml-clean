@@ -141,6 +141,7 @@ python scripts/epub_clean_fix.py verify  <dir>
 
 ## 变更记录（本轮）
 
+- **仿宋段不再加 `span.kai`（2026-11-29）**：《黄油》39 处 `span.kai` 已全部去壳，引文块由人工加 `blockquote`。profile AC 同步：`FZFangSong` 段直接输出 `p.bodytext`，并自动清掉已有的 `span.kai`
 - **新增 profile AC**（微信读书/多看混合导出，`epub_clean_pingfang.py`）：《黄油》。`header0`/`part` 解包、内联 PingFang 样式清理、楷体署名→`p.right`、仿宋引文→`span.kai`、日期小标题→`p.center`、8 条 duokan aside 注→章末 `[N]` 回链；opf 补 `Text/styles.css`。文本与源逐字一致
 - **语义化重命名（2026-11-28）**：《樹新義室筆談》83 个文件按 spine 顺序改成 `NN_语义名.html`（`01_cover`、`02_copyright`、`03_preface`、`04_author_preface`、`05_vol01_qi_zhou_jiu_shi`、`06_v01_01_gao_huan_fu_zi_yong_wen_shi_yi`…）；篇名用 `pypinyin` 由 h2 标题生成，卷名去「卷N」、保留「上/中/下」；opf 的 item id/href 与 ncx src 同步
 - **按 h2 拆篇（2026-11-28）**：《樹新義室筆談》改为一篇一文件 —— 71 个 `h2` 各成 `chapterNNN-NN.html`，8 个卷 `h1` 单独成页（不含 h2）；尾注随引用迁到对应篇末并重编号；opf 新增 71 项、spine 83 项，ncx 篇目改指新文件。拆分前后正文逐字一致、注文一致

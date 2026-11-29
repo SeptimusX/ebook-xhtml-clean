@@ -170,9 +170,10 @@ def step_body(c, name, ctx):
                lambda m: "<b>" + re.sub(r"</?b>", "", m.group(0)) + "</b>", c)
     c = re.sub(r'<p>\s*<span\b[^>]*style="[^"]*FZKai[^"]*text-align:right[^"]*"[^>]*>(.*?)</span>\s*</p>',
                lambda m: '<p class="right">%s</p>' % _squeeze(m.group(1)), c, flags=re.S)
+    # 仿宋段按普通正文处理（用户 2026-11-29 口径：引文块由人工加 blockquote，不再加 span.kai）
     c = re.sub(r'<p>\s*<span\b[^>]*style="[^"]*FZFangSong[^"]*"[^>]*>(.*?)</span>\s*</p>',
-               lambda m: '<p class="bodytext"><span class="kai">%s</span></p>' % _squeeze(m.group(1)),
-               c, flags=re.S)
+               lambda m: '<p class="bodytext">%s</p>' % _squeeze(m.group(1)), c, flags=re.S)
+    c = re.sub(r'<span class="kai">(.*?)</span>', r"\1", c, flags=re.S)
 
     def bold(m):
         ctx["boldp"] = ctx.get("boldp", 0) + 1
