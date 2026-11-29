@@ -109,7 +109,7 @@ def step_shell(c, name, ctx):
 def step_headings(c, name, ctx):
     def repl(m):
         inner = m.group(2)
-        hid = re.search(r'\bid="([^"]+)"', inner)
+        hid = re.search(r'\bid="([^"]+)"', m.group(1)) or re.search(r'\bid="([^"]+)"', inner)
         t = _txt(inner)
         ctx["heads"] = ctx.get("heads", 0) + 1
         return "<h1%s>%s</h1>" % (' id="%s"' % hid.group(1) if hid else "", t)
@@ -164,15 +164,46 @@ def _squeeze(h):
     return s.strip()
 
 
+def _depth_before(c, pos):
+    return c[:pos].count("<blockquote") - c[:pos].count("</blockquote>")
+
+
+def _quote_runs(c, marker, ctx):
+    """连续 marker 段（p 内唯一 span）→ 一个 blockquote；已在 blockquote 内的只去壳。"""
+    pat = re.compile(r'<p>\s*<span\b[^>]*style="[^"]*%s[^"]*"[^>]*>(.*?)</span>\s*</p>' % marker, re.S)
+    ms = list(pat.finditer(c))
+    if not ms:
+        return c
+    groups, cur = [], [ms[0]]
+    for prev, m in zip(ms, ms[1:]):
+        if c[prev.end():m.start()].strip() == "":
+            cur.append(m)
+        else:
+            groups.append(cur)
+            cur = [m]
+    groups.append(cur)
+    for g in reversed(groups):
+        parts = ['<p class="bodytext">%s</p>' % _squeeze(m.group(1)) for m in g]
+        body = "\n".join(parts)
+        if _depth_before(c, g[0].start()) > 0:
+            repl = body
+            ctx["kai_in_bq"] = ctx.get("kai_in_bq", 0) + len(g)
+        else:
+            repl = "<blockquote>\n%s\n</blockquote>" % body
+            ctx["quotes"] = ctx.get("quotes", 0) + 1
+            ctx["quote_paras"] = ctx.get("quote_paras", 0) + len(g)
+        c = c[:g[0].start()] + repl + c[g[-1].end():]
+    return c
+
+
 def step_body(c, name, ctx):
     # 逐字 <b>2</b><b>月</b>… 合并
     c = re.sub(r"(?:<b>([^<])</b>){2,}",
                lambda m: "<b>" + re.sub(r"</?b>", "", m.group(0)) + "</b>", c)
     c = re.sub(r'<p>\s*<span\b[^>]*style="[^"]*FZKai[^"]*text-align:right[^"]*"[^>]*>(.*?)</span>\s*</p>',
                lambda m: '<p class="right">%s</p>' % _squeeze(m.group(1)), c, flags=re.S)
-    # 仿宋段按普通正文处理（用户 2026-11-29 口径：引文块由人工加 blockquote，不再加 span.kai）
-    c = re.sub(r'<p>\s*<span\b[^>]*style="[^"]*FZFangSong[^"]*"[^>]*>(.*?)</span>\s*</p>',
-               lambda m: '<p class="bodytext">%s</p>' % _squeeze(m.group(1)), c, flags=re.S)
+    # 仿宋（楷体）引文段：连续若干段 → 一个 <blockquote>，块内 p.bodytext；已在块内的只去壳
+    c = _quote_runs(c, "FZFangSong", ctx)
     c = re.sub(r'<span class="kai">(.*?)</span>', r"\1", c, flags=re.S)
 
     def bold(m):

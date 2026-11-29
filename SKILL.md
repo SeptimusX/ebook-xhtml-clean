@@ -1212,7 +1212,7 @@ chatu 必有图、class 白名单、逐文件文本与源一致（`sup` 与 `[N]
 - 标题：`<div class="header0"><h1><span id="sigil_toc_id_N" style="…"><b>第</b><b>一</b><b>章</b></span></h1></div>`
 - 正文：`<div class="part">` 包 `<p><span style="font-size:16px;font-family:'PingFang SC';">…</span></p>`
 - 楷体署名：`<p><span style="…font-family:'FZKai-Z03';display: block;text-align:right;">伶子</span></p>`
-- 仿宋引文：`font-family:'FZFangSong-Z02'`（按普通正文处理，**不加 `span.kai`**；引文块由人工加 `blockquote`，2026-11-29 口径）
+- 仿宋引文：`font-family:'FZFangSong-Z02'`（连续段 → `blockquote`，见处理规则）
 - 篇内日期小标题：`<p><span style="font-size:17px;font-weight: bold;…"><b>2</b><b>月</b><b>2</b><b>2</b><b>日</b></span></p>`
 - 脚注：`<aside epub:type="footnote" id="footnote-2-144"><ol class="duokan-footnote-content"><li class="duokan-footnote-item" id="…">注文</li></ol></aside>`
   正文 `<sup><a class="duokan-footnote" epub:type="noteref" href="#footnote-2-144"><img … alt="注文" zy-footnote="注文"/></a></sup>`
