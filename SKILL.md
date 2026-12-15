@@ -1261,7 +1261,7 @@ noteref == fnote 且注号后有一个空格。
   `p.letters` → `p.left`；`p.text-letters` → `p.bodytext`
 - 收尾 → `postprocess()`
 
-**章末注集中到全书最后（用户口径 2026-12-15）**：把各章 `</body>` 前的 `<hr/>` + `p.fnote` 块整段剪出，按 spine 顺序汇到新文件 `notes.html`（放在 spine 末尾、opf 加 item/itemref）；全书写法：
+**章末注集中到全书最后（用户口径 2026-12-15）**：把各章 `</body>` 前的 `<hr/>` + `p.fnote` 块整段剪出，按 spine 顺序汇到新文件 `notes.html`（放在 spine 末尾、opf 加 item/itemref）；**注文仍按原章节分组**：文件开头 `<h1>注释</h1>`，每章一组，组前插该章原标题 `<h3>章节名</h3>`（取该章 h2 文本）；全书写法：
 正文 `<sup><a epub:type="noteref" href="notes.html#ft-K" id="fn-K">[N]</a></sup>`（全局序号 K，保留原显示号 N），注文 `<p class="fnote" id="ft-K"><a href="SectionNNNN.html#fn-K">[N]</a> 注文</p>`；
 原章末的 `hr`、`p.note` 段一并删掉。校验：refs == fnotes，所有跨文件 href 两端可解析。
 
