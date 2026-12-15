@@ -142,6 +142,7 @@ python scripts/epub_clean_fix.py verify  <dir>
 
 ## 变更记录（本轮）
 
+- **章末注集中全书最后（2026-12-15）**：《西方会战》3360 条章末注剪出，汇成 `notes.html` 放 spine 末尾；正文注号改成跨文件 `notes.html#ft-K`（全局序号），注文回链 `SectionNNNN.html#fn-K`，原章末 `hr`/`p.note` 删除；opf 加 `notes` 项与 itemref，双向链接 3360/3360 全通
 - **新增 profile AD**（微信读书预渲染导出，`epub_clean_weread_prerender.py`）：《西方世界的决定性会战及其对历史的影响》（富勒）。`prerendercontent`/`calibre1` 解包、`secondtitle/thirdtitle` 标题、`content→bodytext`、`quotation→blockquote`、`qrbodypic→chatu`（图注可在图前或紧跟 div 之后）、3360 条 `a[href=#ftN]` 注 + `p.note→p.fnote`、卷封面 `h1.frontcover` 与 calibre `titlepage.xhtml`；opf 换 `styles.css`。文本与源逐字一致
 - **`p>span.kai` → `blockquote`（2026-11-29）**：《黄油》39 处 `span.kai` 全部去壳；其中本就该独立成块的仿宋引文段包进 `<blockquote>`（连续段落合并为一个块），已在人工 `blockquote` 内的只去壳不重复套。profile AC 同步：`FZFangSong` 连续段自动生成 `blockquote`，并清理残留 `span.kai`
 - **新增 profile AC**（微信读书/多看混合导出，`epub_clean_pingfang.py`）：《黄油》。`header0`/`part` 解包、内联 PingFang 样式清理、楷体署名→`p.right`、仿宋引文→`span.kai`、日期小标题→`p.center`、8 条 duokan aside 注→章末 `[N]` 回链；opf 补 `Text/styles.css`。文本与源逐字一致

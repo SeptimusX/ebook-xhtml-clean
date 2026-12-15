@@ -1261,6 +1261,10 @@ noteref == fnote 且注号后有一个空格。
   `p.letters` → `p.left`；`p.text-letters` → `p.bodytext`
 - 收尾 → `postprocess()`
 
+**章末注集中到全书最后（用户口径 2026-12-15）**：把各章 `</body>` 前的 `<hr/>` + `p.fnote` 块整段剪出，按 spine 顺序汇到新文件 `notes.html`（放在 spine 末尾、opf 加 item/itemref）；全书写法：
+正文 `<sup><a epub:type="noteref" href="notes.html#ft-K" id="fn-K">[N]</a></sup>`（全局序号 K，保留原显示号 N），注文 `<p class="fnote" id="ft-K"><a href="SectionNNNN.html#fn-K">[N]</a> 注文</p>`；
+原章末的 `hr`、`p.note` 段一并删掉。校验：refs == fnotes，所有跨文件 href 两端可解析。
+
 **opf**：`page_styles.css` 项换成 `<item id="styles.css" href="styles.css" media-type="text/css"/>`，删根目录 `page_styles.css`。
 
 **校验**：XML 良构、无 `prerendercontent|calibre1|content|quotation|note|secondtitle|thirdtitle|sigil_not_in_toc|right-info|letters|text-letters|qrbodypic|imgdescript|frontcover|calibre2` 残留、
