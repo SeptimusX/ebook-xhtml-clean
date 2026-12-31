@@ -389,3 +389,18 @@ span.reader_footer_note {
 	font-size: 1em;
 	margin-left: 4em;
 }
+
+/* 表格组（表题 / 表格 / 资料来源）在 .chatu 内紧密相连 */
+.chatu table {
+	margin: .2em auto;
+}
+.chatu p.caption {
+	margin: 0 auto;
+}
+.chatu p.caption + table {
+	margin-top: .15em;
+}
+.chatu table + p.caption,
+.chatu table + p.fnotel {
+	margin-top: .15em;
+}
