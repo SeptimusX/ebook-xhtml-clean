@@ -87,6 +87,12 @@ p {
 .right {
 	text-align: right;
 }
+
+/* 落款/署名 p.right 与紧邻在前的正文段之间留一空行 */
+p.bodytext + p.right,
+p.bodytext-noindent + p.right {
+	margin-top: 1.4em;
+}
 .center {
 	text-align: center;
 	text-indent: 0;

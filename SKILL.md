@@ -113,6 +113,10 @@ description: 电子书 EPUB xhtml 清洗流水线（三十套 profile：得到/�
   自动补；`blockquote.poem/menu` 等特例由 css 的 `blockquote.poem p` 覆盖，不用另写 class）。
 - **`***` 分节符一律 `<p class="sprt">***</p>`**（不用 `center`；`sprt` 自带居中 + 上下留白，
   与插图分隔符同一类）。源里 `***` 常带 `align-center`/`m-before-1em` 等版式类，清掉后套 `sprt`。
+- **落款/署名/日期 `p.right` 与紧邻在前的 `p.bodytext`（或 `p.bodytext-noindent`）之间留一空行**：
+  正文段 `p { margin: 0 }`，落款会直接贴住上一段；`assets/styles.css` 用
+  `p.bodytext + p.right, p.bodytext-noindent + p.right { margin-top: 1.4em; }`（一行高 = 一空行）
+  实现，不在 xhtml 里插空段。连续多条 `p.right`（署名 + 日期）之间不加间距。
 - 脚注：正文 `<sup><a epub:type="noteref" href="#footnote-x" id="noteref-N">[N]</a></sup>`；
   章末 `<hr/>` 后 `<p class="fnote" id="footnote-x"><a href="#noteref-N">[N]</a> 注文</p>`；
   编号每文件从 [1] 重新开始；重复的 footnote id 输出时加 `-2`/`-3` 后缀消歧
