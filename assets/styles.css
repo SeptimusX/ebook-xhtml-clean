@@ -269,12 +269,62 @@ table p {
 	text-align: center;
 }
 
-
 .box {
-	width: 80%;
+	width: 90%;
 	margin: .7em auto;
 	border: 1px solid #555;
 	padding: .7em;
+}
+
+/* 人物信息卡 box2：左（图+人名）40% / 右（介绍）60%，宽 90%，上下黑色边框 */
+.box2 {
+	display: table;
+	table-layout: fixed;
+	width: 90%;
+	margin: 1.1em auto;
+	padding: .55em 0;
+	border-top: 1px solid #000;
+	border-bottom: 1px solid #000;
+}
+.box2 > div {
+	display: table-cell;
+	vertical-align: top;
+	box-sizing: border-box;
+}
+.box2 .box2-l {
+	width: 40%;
+	padding-right: .7em;
+	text-align: center;
+}
+.box2 .box2-r {
+	width: 60%;
+	padding-left: .7em;
+}
+.box2 .image {
+	margin: 0;
+	max-width: 100%;
+}
+.box2 .image img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin: 0 auto;
+}
+.box2 .box2-l .caption {
+	margin: .35em 0 0;
+	font-size: .85em;
+	line-height: 1.4;
+	max-width: 100%;
+}
+.box2 .box2-r .caption {
+	margin: .45em 0 0;
+	text-align: left;
+	text-indent: 0;
+	font-size: .78em;
+	line-height: 1.5;
+	color: #555;
+	word-break: break-all;
+	max-width: 100%;
 }
 
 sup,

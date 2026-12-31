@@ -65,10 +65,13 @@ description: 电子书 EPUB xhtml 清洗流水线（三十套 profile：得到/�
 0. **先放 styles.css**：skill 自带 `assets/styles.css`（规范版，以此为准）。处理前把它复制到目标目录
    （各 profile 的 `process()` 已自动调用 `ensure_styles(dirpath)`：缺则复制、不同则覆盖、相同不动；
    `process` 日志里出现 `styles.css: updated/copied` 即生效）。目标目录的 `styles.css` 一律以这里为准，
-   不要在书里另维护一份。当前版本 6087 B / MD5 `44902CE72304D3D3E8698560CE24EB78`（《意外的國度》手工修改：
-   `.caption/.image` 字号 0.95em、行高 1.4、`max-width:90%`、`margin:0 auto`；另加嵌套列表规则
-   `ul ul, ol ol, ul ol, ol ul { padding-left:.5em; padding-top/bottom:0 }`，避免逐级加倍缩进。
-   此前版本 5732 B / `CCD6B717…`、5716 B / `8C24BC37…`（《秦崩》版））。
+  不要在书里另维护一份。当前版本 6981 B / MD5 `BFBB9DB9DCE5E56335860C79CD268995`（在 6087 B / `44902CE7…` 基础上：
+  ① `.box` 宽 80% → 90%；② `.box` 规则后新增 `.box2` 人物信息卡 —— `display:table` 两栏，
+  左 40%（`p.image` 图 + `p.caption` 人名）/ 右 60%（`p.bodytext` 生平 + `p.caption` 来源行），
+  宽 90% 居中、上下 1px 黑色边框；标记见「默认输出约定 · 人物信息卡」。
+  6087 B 版（《意外的國度》手工修改）：`.caption/.image` 字号 0.95em、行高 1.4、`max-width:90%`、`margin:0 auto`；
+  另加嵌套列表规则 `ul ul, ol ol, ul ol, ol ul { padding-left:.5em; padding-top/bottom:0 }`，避免逐级加倍缩进。
+  此前版本 5732 B / `CCD6B717…`、5716 B / `8C24BC37…`（《秦崩》版））。
 1. **读规则**：读目标目录的 `2do.md`（或用户口述）。没有 2do.md 就把用户需求映射到
    默认约定（下节），有出入再问用户。
 2. **体检**：`SCRIPT analyze <dir> -o <临时目录>\report.txt`，Read 报告。重点看：
@@ -122,6 +125,10 @@ description: 电子书 EPUB xhtml 清洗流水线（三十套 profile：得到/�
   **彩图页**（整页插图墙：chatu ≥ 3 且正文段 ≤ 2）整体跳过：不去重、也不参与后续比对。
   以上两条统一由 `scripts/epub_clean_common.py`（`dedupe_chatu()` / `strip_sprt_between_chatu()`，
   入口 `postprocess()`）实现，各 profile 写出前调用。
+- **人物信息卡（左图右文，`.box2`）**：`<div class="box2"><div class="box2-l"><p class="image"><img …/></p><p class="caption">人名</p></div><div class="box2-r"><p class="bodytext">生平介绍…</p><p class="caption">资料来源…</p></div></div>`。
+  只对「人物插图（`chatu` 的图 + 人名 caption，带 `（YYYY—YYYY）` 生卒年）+ 紧随其后的生平 `p.bodytext`」套用；
+  宽 90% 居中、左栏 40%（图 + 人名）/ 右栏 60%（生平 + 来源行）、上下 1px 黑色边框；
+  样式见 `assets/styles.css` 的 `.box2`（`display:table/table-cell`，兼容 KOReader/crengine）；非人物插图（文件照片、墓碑、图表）仍用 `chatu`。
 - 引文：整段 FZFangSong 仿宋引文，连续段合并为一个 `<blockquote>`，内部每段一律
   `<p class="bodytext">`（脚本自动补，见上），段内 noteref 保留。**blockquote 内不用 `<br/>` 分行：
   每一行各自成一个 `<p class="bodytext">`**（诗歌、多行引文按行拆段）。
